@@ -1,0 +1,47 @@
+[project]
+name = "hermes-project-hooks"
+version = "0.1.0"
+description = "Project-level hooks for Hermes Agent"
+requires-python = ">=3.11"
+dependencies = ["ruamel.yaml>=0.18"]
+license = "MIT"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib -p no:cacheprovider"
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["project_hooks"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "C90", "PL"]
+ignore = ["S603", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S108", "PLR0913"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.mypy]
+strict = true
+files = ["project_hooks", "tests"]
+explicit_package_bases = true
+mypy_path = "."
+
+[[tool.mypy.overrides]]
+module = ["hermes_constants", "agent.runtime_cwd"]
+ignore_missing_imports = true
