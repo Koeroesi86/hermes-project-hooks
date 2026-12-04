@@ -76,3 +76,11 @@ def test_revoke(configured: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.run(parse("revoke")) == 0
     assert "Revoked 1 approval(s)." in capsys.readouterr().out
     assert not is_approved(load_hooks(configured)[0])
+
+
+def test_revoke_keeps_the_command_of_the_host_parser() -> None:
+    host = argparse.ArgumentParser()
+    commands = host.add_subparsers(dest="command")
+    cli.setup(commands.add_parser("project-hooks"))
+    assert host.parse_args(["project-hooks", "revoke"]).command == "project-hooks"
+    assert host.parse_args(["project-hooks", "revoke", "x.sh"]).command == "project-hooks"

@@ -19,7 +19,7 @@ def setup(parser: argparse.ArgumentParser) -> None:
     approve = commands.add_parser("approve", help="Approve the project hooks as they are now")
     approve.add_argument("--yes", action="store_true", help="Do not ask for confirmation")
     revoke = commands.add_parser("revoke", help="Revoke the approvals of this project")
-    revoke.add_argument("command", nargs="?", help="Only this hook command")
+    revoke.add_argument("hook_command", metavar="command", nargs="?", help="Only this hook command")
 
 
 def run(args: argparse.Namespace) -> int:
@@ -65,5 +65,5 @@ def _confirmed() -> bool:
 
 
 def _revoke(project: Path, args: argparse.Namespace) -> int:
-    print(f"Revoked {drop_approvals(project, args.command)} approval(s).")
+    print(f"Revoked {drop_approvals(project, args.hook_command)} approval(s).")
     return 0
